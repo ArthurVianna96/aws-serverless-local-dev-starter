@@ -28,7 +28,7 @@ Os plugins de rotas têm escopos próprios. [Erros](src/http/errors.ts) e [OpenA
 
 ## Rodar na raiz
 
-Prepare o [PostgreSQL local](../../infra/local/README.md) e rode `yarn dev:api`. Em desenvolvimento, [openapi.ts](src/http/openapi.ts) disponibiliza o [Swagger UI](http://127.0.0.1:3000/docs/). Veja os [exemplos HTTP](../../examples/tasks.http) e os [status esperados](../../docs/testes.md).
+Prepare o [PostgreSQL local](../../infra/local/README.md) e rode `yarn dev:api`. Em desenvolvimento, [openapi.ts](src/http/openapi.ts) disponibiliza o [Swagger UI](http://127.0.0.1:3000/docs/). Veja os [exemplos HTTP](examples/tasks.http) e os [status esperados](../../docs/testes.md).
 
 - `yarn test apps/api` usa `app.inject()` com PostgreSQL isolado.
 - `yarn build:api` gera `apps/api/dist/server.mjs`. Inicie com `yarn workspace @starter/api start`.

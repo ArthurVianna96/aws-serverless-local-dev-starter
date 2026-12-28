@@ -35,7 +35,7 @@ Com o [PostgreSQL preparado](../infra/local/README.md#postgresql-com-a-api-no-ho
 
 A rota HTTP grava a tarefa pelo serviço, sem publicar uma mensagem. Para ver como as duas entradas tratam o mesmo pedido, use o mesmo banco nos dois terminais.
 
-1. Inicie a API com `yarn dev:api`. No [Swagger UI](http://127.0.0.1:3000/docs/) ou nos [exemplos HTTP](../examples/tasks.http), envie `POST /tasks` com um ID novo. A primeira chamada retorna `201`. Repita o pedido para obter `200` ou troque apenas o título para obter `409`.
+1. Inicie a API com `yarn dev:api`. No [Swagger UI](http://127.0.0.1:3000/docs/) ou nos [exemplos HTTP](api/examples/tasks.http), envie `POST /tasks` com um ID novo. A primeira chamada retorna `201`. Repita o pedido para obter `200` ou troque apenas o título para obter `409`.
 2. Em outro terminal, rode `yarn event:local`. Abra o [evento de exemplo](../infra/aws/events/sqs.json). Dentro de `Records[0].body`, copie o valor de `data.id` e consulte `GET /tasks/:id` na API.
 3. Envie apenas o objeto `data` como corpo de `POST /tasks`. A resposta `200` confirma que a API encontrou a tarefa criada pelo consumidor.
 

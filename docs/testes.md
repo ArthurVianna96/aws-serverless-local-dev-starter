@@ -2,7 +2,7 @@
 
 ## Exercício com curl
 
-Com `yarn dev:api` ou `yarn dev` ativo, use outro terminal. Os mesmos exemplos estão em [tasks.http](../examples/tasks.http).
+Com `yarn dev:api` ou `yarn dev` ativo, use outro terminal. Os mesmos exemplos estão em [tasks.http](../apps/api/examples/tasks.http).
 
 ```sh
 API=http://127.0.0.1:3000
@@ -25,7 +25,7 @@ curl -i "$API/tasks"
 | Consultar ou concluir UUID válido inexistente                | 404                                                                    |
 | Listar                                                       | 200 com `items`, até 100 tarefas por data de criação e ID decrescentes |
 
-Para testar projetos, use o [segundo bloco de exemplos](../examples/tasks.http). `POST /projects` aceita nome de até 100 caracteres e 1 a 20 tarefas com IDs distintos. A criação retorna 201. O mesmo pedido retorna 200. Alterar o nome ou a sequência inicial com o mesmo ID retorna 409. Uma tarefa inválida impede a criação do projeto inteiro.
+Para testar projetos, use o [segundo bloco de exemplos](../apps/api/examples/tasks.http). `POST /projects` aceita nome de até 100 caracteres e 1 a 20 tarefas com IDs distintos. A criação retorna 201. O mesmo pedido retorna 200. Alterar o nome ou a sequência inicial com o mesmo ID retorna 409. Uma tarefa inválida impede a criação do projeto inteiro.
 
 `GET /projects` lista os 100 projetos mais recentes. `GET /projects/:id` retorna os dados do projeto. `GET /tasks?projectId=...` inclui também as tarefas adicionadas depois. Um `POST /tasks` com projeto inexistente retorna 404.
 

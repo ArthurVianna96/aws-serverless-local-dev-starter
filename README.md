@@ -91,7 +91,7 @@ Se já usa Yarn Classic global, pode substituir `yarn` por `corepack yarn` e pul
 ## Experimente
 
 1. Abra a [Web](http://127.0.0.1:5180). Em **Novo projeto**, cadastre duas tarefas. A próxima tarefa que você adicionar entra no projeto selecionado. Em **Todos os projetos**, ela fica avulsa.
-2. Use o [Swagger UI](http://127.0.0.1:3000/docs/) ou [examples/tasks.http](examples/tasks.http) para repetir o `POST /projects`. Os mesmos IDs, nome e tarefas na mesma ordem retornam o projeto existente. Trocar o nome mantendo o ID gera 409.
+2. Use o [Swagger UI](http://127.0.0.1:3000/docs/) ou [apps/api/examples/tasks.http](apps/api/examples/tasks.http) para repetir o `POST /projects`. Os mesmos IDs, nome e tarefas na mesma ordem retornam o projeto existente. Trocar o nome mantendo o ID gera 409.
 3. Rode `yarn event:local` duas vezes em outro terminal. Em **Todos os projetos**, atualize a lista. A tarefa do arquivo SQS aparece uma vez. Esse comando usa o mesmo banco da API e dispensa o emulador.
 4. Rode `yarn smoke:http` para testar a criação e o reenvio pelo proxy do Vite. O teste deixa um projeto e tarefas no banco local.
 
