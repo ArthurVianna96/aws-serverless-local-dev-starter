@@ -1,0 +1,162 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Tasks - Fastify HTTP API e consumidor SQS com PostgreSQL externo
+
+Parameters:
+  PrivateSubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Sub-redes privadas com acesso ao PostgreSQL e ao Secrets Manager.
+  LambdaSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Grupo de seguranca das funcoes, permitido pelo grupo do banco.
+  DatabaseSecretArn:
+    Type: String
+    Description: ARN completo de um segredo com a propriedade url na mesma regiao.
+    AllowedPattern: "arn:[^:]+:secretsmanager:[^:]+:[0-9]{12}:secret:[A-Za-z0-9/_+=.@-]+"
+
+Globals:
+  Function:
+    Runtime: nodejs24.x
+    MemorySize: 512
+    Timeout: 20
+    VpcConfig:
+      SubnetIds: !Ref PrivateSubnetIds
+      SecurityGroupIds:
+        - !Ref LambdaSecurityGroupId
+    Environment:
+      Variables:
+        NODE_ENV: production
+        LOG_LEVEL: info
+        PG_POOL_MAX: "2"
+        DATABASE_SECRET_ARN: !Ref DatabaseSecretArn
+        NODE_EXTRA_CA_CERTS: /var/runtime/ca-cert.pem
+
+Resources:
+  TasksHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: "$default"
+      Auth:
+        EnableIamAuthorizer: true
+        DefaultAuthorizer: AWS_IAM
+
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../dist/
+      Handler: api.handler
+      LoggingConfig:
+        LogGroup: !Ref ApiLogs
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: secretsmanager:GetSecretValue
+              Resource: !Ref DatabaseSecretArn
+      Events:
+        ListProjects:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref TasksHttpApi
+            Method: GET
+            Path: /projects
+        CreateProject:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref TasksHttpApi
+            Method: POST
+            Path: /projects
+        GetProject:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref TasksHttpApi
+            Method: GET
+            Path: /projects/{id}
+        ListTasks:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref TasksHttpApi
+            Method: GET
+            Path: /tasks
+        CreateTask:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref TasksHttpApi
+            Method: POST
+            Path: /tasks
+        GetTask:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref TasksHttpApi
+            Method: GET
+            Path: /tasks/{id}
+        CompleteTask:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref TasksHttpApi
+            Method: POST
+            Path: /tasks/{id}/complete
+
+  DeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      SqsManagedSseEnabled: true
+      MessageRetentionPeriod: 1209600
+
+  TaskQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      SqsManagedSseEnabled: true
+      # Seis vezes o timeout da Lambda. Recalcule se mudar o timeout.
+      VisibilityTimeout: 120
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DeadLetterQueue.Arn
+        maxReceiveCount: 5
+
+  WorkerLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+
+  WorkerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../../dist/
+      Handler: worker.handler
+      LoggingConfig:
+        LogGroup: !Ref WorkerLogs
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: secretsmanager:GetSecretValue
+              Resource: !Ref DatabaseSecretArn
+            - Effect: Allow
+              Action:
+                - sqs:ReceiveMessage
+                - sqs:DeleteMessage
+                - sqs:GetQueueAttributes
+              Resource: !GetAtt TaskQueue.Arn
+
+  # Mapping explícito para restringir o polling à fila deste projeto.
+  TaskQueueMapping:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      EventSourceArn: !GetAtt TaskQueue.Arn
+      FunctionName: !GetAtt WorkerFunction.Arn
+      BatchSize: 5
+      ScalingConfig:
+        MaximumConcurrency: 2
+      FunctionResponseTypes:
+        - ReportBatchItemFailures
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${TasksHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}"
+  QueueUrl:
+    Value: !Ref TaskQueue
+  DeadLetterQueueUrl:
+    Value: !Ref DeadLetterQueue

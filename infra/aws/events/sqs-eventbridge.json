@@ -1,0 +1,12 @@
+{
+  "Records": [
+    {
+      "messageId": "12275404-3aa7-4ceb-b5fb-10b20d6fbb65",
+      "receiptHandle": "local-eventbridge-receipt",
+      "body": "{\"version\":\"0\",\"id\":\"8aca7184-b804-46db-b08d-1a91bd26aed3\",\"source\":\"starter.tasks\",\"detail-type\":\"TaskRequested.v1\",\"account\":\"000000000000\",\"time\":\"2026-01-01T00:00:00Z\",\"region\":\"us-west-2\",\"resources\":[],\"detail\":{\"type\":\"TaskRequested.v1\",\"data\":{\"id\":\"a024a654-df70-4601-b221-c882d689b58a\",\"title\":\"Conferir roteamento\"}}}",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:us-west-2:000000000000:tasks",
+      "awsRegion": "us-west-2"
+    }
+  ]
+}

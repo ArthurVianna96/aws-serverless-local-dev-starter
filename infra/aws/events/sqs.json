@@ -1,0 +1,20 @@
+{
+  "Records": [
+    {
+      "messageId": "7342fdb3-94d0-4e0f-bde6-72b5acfc7fe9",
+      "receiptHandle": "local-receipt",
+      "body": "{\"type\":\"TaskRequested.v1\",\"data\":{\"id\":\"70dfb4fb-8c0b-4b30-b373-de4f2c616d96\",\"title\":\"Revisar proposta\"}}",
+      "attributes": {
+        "ApproximateReceiveCount": "1",
+        "SentTimestamp": "1767225600000",
+        "SenderId": "000000000000",
+        "ApproximateFirstReceiveTimestamp": "1767225600100"
+      },
+      "messageAttributes": {},
+      "md5OfBody": "d18390d140b8aaea65181518cfd49f5c",
+      "eventSource": "aws:sqs",
+      "eventSourceARN": "arn:aws:sqs:us-east-1:000000000000:tasks",
+      "awsRegion": "us-east-1"
+    }
+  ]
+}

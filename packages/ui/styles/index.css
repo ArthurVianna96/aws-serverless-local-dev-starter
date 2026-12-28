@@ -1,0 +1,111 @@
+@import "@fontsource-variable/geist";
+@import "tailwindcss";
+@source "../src";
+@source "../stories";
+@source "../../../apps/web/src";
+@source "../../../apps/web/stories";
+
+@custom-variant max-tablet (@media (max-width: 930px));
+@custom-variant max-phone (@media (max-width: 580px));
+@custom-variant max-narrow (@media (max-width: 400px));
+
+@theme {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --shadow-panel: 0 3px 8px rgb(14 28 58 / 3%);
+  --animate-loader: spin 900ms linear infinite;
+  --animate-skeleton: skeleton 1.4s ease-in-out infinite alternate;
+
+  @keyframes skeleton {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-control: var(--control-border);
+  --color-primary: var(--primary);
+  --color-primary-hover: color-mix(in srgb, var(--primary), var(--text) 16%);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-focus: var(--ring);
+  --radius-control: var(--radius);
+}
+
+@layer base {
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+    --background: #f7f8f9;
+    --surface: #fff;
+    --surface-muted: #eef1f6;
+    --text: #172032;
+    --muted: #586477;
+    --border: #dce1ea;
+    --control-border: #818ea1;
+    --primary: #214cce;
+    --on-primary: #fff;
+    --accent: #eaf0ff;
+    --success: #086346;
+    --success-bg: #e0f5ec;
+    --danger: #a22034;
+    --danger-bg: #fff0f0;
+    --ring: #2355d4;
+    --radius: 10px;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --background: #10141c;
+    --surface: #181f2c;
+    --surface-muted: #232d3e;
+    --text: #f0f4fa;
+    --muted: #b4c0d2;
+    --border: #354154;
+    --control-border: #8795ac;
+    --primary: #a6c2ff;
+    --on-primary: #102348;
+    --accent: #22375d;
+    --success: #80e8c7;
+    --success-bg: #133a33;
+    --danger: #ffb0b6;
+    --danger-bg: #46232e;
+    --ring: #a6c2ff;
+  }
+  [data-theme="dracula"] {
+    color-scheme: dark;
+    --background: #21222c;
+    --surface: #282a36;
+    --surface-muted: #373948;
+    --text: #f8f8f2;
+    --muted: #c5c9e4;
+    --border: #494d65;
+    --control-border: #9398b3;
+    --primary: #d0a9ff;
+    --on-primary: #282a36;
+    --accent: #422e58;
+    --success: #76f7a0;
+    --success-bg: #153b31;
+    --danger: #ffacbd;
+    --danger-bg: #512835;
+    --ring: #8be9fd;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-focus;
+  }
+}

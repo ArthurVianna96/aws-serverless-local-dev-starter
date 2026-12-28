@@ -1,0 +1,119 @@
+name: fastify-hexagonal-starter
+
+x-node: &node
+  profiles: [aws]
+  build:
+    context: ../..
+    dockerfile: infra/local/Dockerfile
+  init: true
+
+x-db: &db
+  DATABASE_URL: postgresql://starter:local_dev_only@postgres:5432/tasks
+
+x-aws-env: &aws-env
+  NODE_EXTRA_CA_CERTS: /home/emulator/.aws/emulator/9297/ca.pem
+  AWS_EC2_METADATA_DISABLED: "true"
+
+x-aws: &aws
+  <<: *node
+  network_mode: service:emulator
+  volumes: ["auth:/home/emulator/.aws:ro"]
+  environment: *aws-env
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: tasks
+      POSTGRES_USER: starter
+      POSTGRES_PASSWORD: local_dev_only
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5439}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U starter -d tasks"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  emulator:
+    profiles: [aws]
+    build:
+      context: .
+      dockerfile: Dockerfile.emulator
+    volumes: ["auth:/home/emulator/.aws"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-fsS",
+          "--cacert",
+          "/home/emulator/.aws/emulator/9297/ca.pem",
+          "https://127.0.0.1:9297/__admin/health",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 45
+
+  migrate:
+    <<: *node
+    command: ["packages/database/scripts/migrate.ts"]
+    environment: *db
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  init:
+    <<: *aws
+    command: ["apps/workers/scripts/provision.ts"]
+    depends_on:
+      emulator:
+        condition: service_healthy
+
+  probe:
+    <<: *aws
+    command: ["apps/workers/scripts/probe.ts"]
+    depends_on:
+      init:
+        condition: service_completed_successfully
+
+  api:
+    <<: *node
+    command: ["apps/api/src/entrypoints/server.ts"]
+    environment:
+      <<: *db
+      HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:${API_PORT:-3000}:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health/ready').then(r => process.exit(r.ok ? 0 : 1))",
+        ]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+  worker:
+    <<: *aws
+    command: ["apps/workers/src/tasks/worker.ts"]
+    environment:
+      <<: [*db, *aws-env]
+    stop_grace_period: 30s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      probe:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  auth:

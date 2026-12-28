@@ -1,0 +1,18 @@
+{
+  "name": "@starter/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./projects": "./src/projects.ts",
+    "./tasks": "./src/tasks.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.4.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

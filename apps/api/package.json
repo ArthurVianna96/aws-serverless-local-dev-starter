@@ -1,0 +1,35 @@
+{
+  "name": "@starter/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --legacy-watch --watch src --watch ../../packages/database/src --watch ../../packages/features/src --watch ../../packages/contracts/src --watch ../../packages/workflows/src --ext ts --exec \"node --import tsx --env-file-if-exists=.env\" src/entrypoints/server.ts",
+    "start": "node --env-file-if-exists=.env dist/server.mjs",
+    "build": "node ../../scripts/build-node.mjs src/entrypoints/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/aws-lambda": "^6.2.0",
+    "@fastify/swagger": "^9.8.0",
+    "@fastify/swagger-ui": "^6.0.0",
+    "@starter/contracts": "workspace:*",
+    "@starter/features": "workspace:*",
+    "@starter/workflows": "workspace:*",
+    "fastify": "^5.10.0",
+    "fastify-plugin": "^6.0.0",
+    "fastify-type-provider-zod": "^7.0.0",
+    "openapi-types": "^12.0.0",
+    "zod": "^4.4.0"
+  },
+  "devDependencies": {
+    "@starter/database": "workspace:*",
+    "@types/aws-lambda": "^8.8.0",
+    "@types/node": "^24.10.0",
+    "nodemon": "^3.1.10",
+    "tsx": "^4.21.0",
+    "typescript": "5.9.3",
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "vcs": {
+    "enabled": false
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/storybook-static",
+      "!**/drizzle",
+      "!**/.yarn",
+      "!**/node_modules",
+      "!**/coverage",
+      "!**/test-results",
+      "!**/.aws-sam"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "lineWidth": 105
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded"
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "useBlockStatements": { "level": "error", "fix": "safe" }
+      }
+    }
+  },
+  "plugins": ["./scripts/biome/blank-lines.js"]
+}

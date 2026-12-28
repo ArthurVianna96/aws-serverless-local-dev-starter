@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.react.json",
+  "compilerOptions": { "allowImportingTsExtensions": true },
+  "include": [".storybook", "vitest.config.ts", "packages/ui/stories", "apps/web/stories"]
+}

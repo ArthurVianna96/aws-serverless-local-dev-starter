@@ -1,0 +1,58 @@
+@base = http://127.0.0.1:3000
+@project = e9871349-da7b-427e-bbed-72aca888a0fb
+@id = 98eca152-1906-49be-81c0-8cf57bbc41d0
+
+### Criar (201). Repetir com os mesmos dados retorna 200.
+POST {{base}}/tasks
+Content-Type: application/json
+
+{"id":"{{id}}","title":"Revisar proposta"}
+
+### Consultar
+GET {{base}}/tasks/{{id}}
+
+### Concluir. Uma repetição preserva a primeira data.
+POST {{base}}/tasks/{{id}}/complete
+
+### Listar
+GET {{base}}/tasks
+
+### O ID já foi usado com outro título (409).
+POST {{base}}/tasks
+Content-Type: application/json
+
+{"id":"{{id}}","title":"Publicar proposta"}
+
+### Validação (400)
+POST {{base}}/tasks
+Content-Type: application/json
+
+{"id":"{{id}}","title":" "}
+
+### Criar o projeto e as tarefas em uma transação. Repetir retorna 200.
+POST {{base}}/projects
+Content-Type: application/json
+
+{
+  "id": "{{project}}",
+  "name": "Lançamento do site",
+  "tasks": [
+    { "id": "b6feaa52-82ae-4fc5-b7bb-020237691ea3", "title": "Revisar textos" },
+    { "id": "2b4d35af-1b96-4cff-a5ca-363caaaff1a6", "title": "Publicar site" }
+  ]
+}
+
+### Projetos recentes
+GET {{base}}/projects
+
+### Consultar projeto
+GET {{base}}/projects/{{project}}
+
+### Acrescentar uma tarefa
+POST {{base}}/tasks
+Content-Type: application/json
+
+{"id":"bbb226c3-f4da-46af-8a92-ad83298d01ea","title":"Conferir links","projectId":"{{project}}"}
+
+### Filtrar por projeto
+GET {{base}}/tasks?projectId={{project}}

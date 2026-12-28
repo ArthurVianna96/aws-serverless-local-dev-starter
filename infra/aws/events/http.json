@@ -1,0 +1,31 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /tasks",
+  "rawPath": "/tasks",
+  "rawQueryString": "",
+  "headers": {
+    "host": "example.execute-api.us-east-1.amazonaws.com",
+    "content-type": "application/json",
+    "x-forwarded-proto": "https"
+  },
+  "requestContext": {
+    "accountId": "000000000000",
+    "apiId": "example",
+    "domainName": "example.execute-api.us-east-1.amazonaws.com",
+    "domainPrefix": "example",
+    "http": {
+      "method": "POST",
+      "path": "/tasks",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "127.0.0.1",
+      "userAgent": "local-test"
+    },
+    "requestId": "local-http-1",
+    "routeKey": "POST /tasks",
+    "stage": "$default",
+    "time": "01/Jan/2026:00:00:00 +0000",
+    "timeEpoch": 1767225600000
+  },
+  "body": "{\"id\":\"2fe47edf-3c88-4817-9b7f-4adbc38d3c91\",\"title\":\"Revisar proposta\"}",
+  "isBase64Encoded": false
+}

@@ -1,0 +1,17 @@
+node_modules/
+.yarn/
+.pnp.*
+.env
+.env.*
+!.env.example
+dist/
+**/*.dist/
+coverage/
+storybook-static/
+*.log
+.DS_Store
+.aws-sam/
+samconfig.toml
+test-results/
+playwright-report/
+*.tsbuildinfo

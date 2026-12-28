@@ -1,0 +1,31 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /projects",
+  "rawPath": "/projects",
+  "rawQueryString": "",
+  "headers": {
+    "host": "example.execute-api.us-east-1.amazonaws.com",
+    "content-type": "application/json",
+    "x-forwarded-proto": "https"
+  },
+  "requestContext": {
+    "accountId": "000000000000",
+    "apiId": "example",
+    "domainName": "example.execute-api.us-east-1.amazonaws.com",
+    "domainPrefix": "example",
+    "http": {
+      "method": "POST",
+      "path": "/projects",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "127.0.0.1",
+      "userAgent": "local-test"
+    },
+    "requestId": "local-http-1",
+    "routeKey": "POST /projects",
+    "stage": "$default",
+    "time": "01/Jan/2026:00:00:00 +0000",
+    "timeEpoch": 1767225600000
+  },
+  "body": "{\"id\":\"3adaea41-d4f3-459a-b9bd-8dba0e58ab26\",\"name\":\"Lançamento\",\"tasks\":[{\"id\":\"d07adc41-0ed4-4fe2-875e-4d104600c264\",\"title\":\"Revisar proposta\"},{\"id\":\"c9d84cc4-6318-4886-ba77-061e28eb90c4\",\"title\":\"Preparar demonstração\"}]}",
+  "isBase64Encoded": false
+}

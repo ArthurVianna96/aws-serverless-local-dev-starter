@@ -1,0 +1,28 @@
+{
+  "name": "@starter/workers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node dist/worker.mjs",
+    "build": "node ../../scripts/build-node.mjs src/tasks/worker.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-eventbridge": "3.1196.0",
+    "@aws-sdk/client-sqs": "3.1196.0",
+    "@aws-sdk/credential-provider-ini": "^3.974.2",
+    "@starter/contracts": "workspace:*",
+    "@starter/features": "workspace:*",
+    "zod": "^4.4.0"
+  },
+  "devDependencies": {
+    "@starter/database": "workspace:*",
+    "@types/aws-lambda": "^8.8.0",
+    "@types/node": "^24.10.0",
+    "tsx": "^4.21.0",
+    "typescript": "5.9.3",
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0"
+  }
+}
